@@ -1,6 +1,7 @@
 {
   "name": "FrameScout",
   "channel": "beta",
-  "build": "abb2f61dee",
-  "builtAt": "2026-12-26 00:08 UTC"
+  "launch": true,
+  "build": "bef4cf72a9",
+  "builtAt": "2026-12-26 04:28 UTC"
 }

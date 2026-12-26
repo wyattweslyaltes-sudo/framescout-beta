@@ -7,8 +7,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090B0D",
-  "theme_color": "#090B0D",
+  "background_color": "#0B0B0C",
+  "theme_color": "#0B0B0C",
   "categories": [
     "photo"
   ],
