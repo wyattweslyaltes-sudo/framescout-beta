@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0B0B0C">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gj9rXO3U7BvYkTo86gxBLFRzMgxiDTjZ6UUx/zP1pP8='; connect-src 'none'; img-src 'self' blob: data:; style-src 'unsafe-inline'; font-src data:; form-action 'none'; base-uri 'none'">
-<title>FrameScout waitlist</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-83MOefzS2m/fupJzOUgQXCzQBO9o06EMb6qUzE2OyhI='; connect-src 'none'; img-src 'self' blob: data:; style-src 'unsafe-inline'; font-src data:; form-action 'none'; base-uri 'none'">
+<title>FrameScout email list</title>
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -33,21 +33,21 @@ a{color:#F2EEE6;display:inline-block;padding:10px 0}:focus-visible{outline:3px s
 <h1>Find the photos you almost missed.</h1>
 <p>Get framing help while you shoot, or discover a new composition in a photo you already have.</p>
 <form id="form" novalidate hidden>
-<h2>Join the FrameScout waitlist</h2>
+<h2>Get FrameScout news by email</h2>
 <label for="email">Email</label>
 <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="note what">
 <label for="device">Your phone (optional)</label>
 <select id="device" name="device"><option value="">Not saying</option><option value="iphone">iPhone</option><option value="android">Android</option><option value="other">Something else</option></select>
-<p id="what" class="small">We use your email to tell you when you can try FrameScout, and for nothing else unless you tick the box.</p>
-<label class="check"><input id="more" type="checkbox"><span>Also send me occasional news and photography tips.</span></label>
-<button id="join" type="submit">Join waitlist</button>
+<p id="what" class="small">We use your email only to tell you about new versions of FrameScout, unless you tick the box. You can leave at any time, and your address is then deleted. <a href="../privacy/">Privacy policy</a></p>
+<label class="check"><input id="more" type="checkbox"><span>Also send me occasional photography tips.</span></label>
+<button id="join" type="submit">Join the list</button>
 </form>
 <p id="note" role="status"></p>
-<section id="done" tabindex="-1" hidden><h2>Your request is saved.</h2><p>We will write to you when there is a place. No email has been sent yet.</p><button id="leave" class="plain" type="button">Take me off the list</button><p id="left" role="status" class="small"></p></section>
-<section id="closed" hidden><h2>The waitlist is not open yet.</h2><p>This page is a preview. Nothing can be entered here.</p></section>
-<p><a href="../">Already a member? Open FrameScout</a></p>
+<section id="done" tabindex="-1" hidden><h2>You are on the list.</h2><p>No email has been sent yet.</p><button id="leave" class="plain" type="button">Take me off the list</button><p id="left" role="status" class="small"></p></section>
+<section id="closed" hidden><h2>The email list is not open yet.</h2><p>This page is a preview. Nothing can be entered here.</p></section>
+<p><a href="../">Open FrameScout</a></p>
 </main>
-<script>"use strict";(()=>{var y="beta",g="local";var h=e=>e==="live"?"framescout":"framescout-beta",E=h(y),f=(e,t=g,r=y)=>`${h(r)}.${e}${t===g?"":`@${b(t)}`}`;function b(e){if(!/^[A-Za-z0-9_-]{1,64}$/.test(e))throw new Error("Not an owner id");return e}function _(e,t){let r=()=>{let o=null;try{o=t.store.getItem(t.key)}catch{}if(!o){o=crypto.randomUUID()+crypto.randomUUID();try{t.store.setItem(t.key,o)}catch{}}return o},s=async(o,u)=>{try{let l=await t.fetch(`${e.url.replace(/\/+$/,"")}/rest/v1/rpc/${o}`,{method:"POST",cache:"no-store",credentials:"omit",headers:{apikey:e.key,"content-type":"application/json"},body:JSON.stringify(u)});return l.ok?await l.json():null}catch{return null}};return{async join(o,u,l){let c=await s("waitlist_join",{p_email:o,p_secret:r(),p_device:u,p_marketing:l,p_wording:"v1"});return c?c.ok===!0?"joined":c.code==="email"?"email":c.code==="busy"?"busy":"offline":"offline"},async withdraw(){if((await s("waitlist_withdraw",{p_secret:r()}))?.ok!==!0)return!1;try{t.store.removeItem(t.key)}catch{}return!0}}}var C=e=>/^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$/.test(e.trim());var n=e=>document.getElementById(e),d=f("waitlist.joined"),v=n("form"),x=n("note"),i=n("email"),w=n("join"),p={get:()=>{try{return localStorage.getItem(d)!==null}catch{return!1}},set:e=>{try{e?localStorage.setItem(d,"1"):localStorage.removeItem(d)}catch{}}},m=e=>{for(let t of["form","done","closed"])n(t).hidden=t!==e},a=e=>{x.textContent=e};if(!null)m("closed");else{let e=_(null,{fetch:(...t)=>fetch(...t),store:localStorage,key:f("waitlist.secret")});m(p.get()?"done":"form"),v.addEventListener("submit",async t=>{t.preventDefault();let r=()=>{i.setAttribute("aria-invalid","true"),a("Check the email address."),i.focus()};if(i.removeAttribute("aria-invalid"),!C(i.value))return r();w.disabled=!0,a("Saving your request.");let s=new FormData(v).get("device")||null,o=await e.join(i.value,s,n("more").checked);w.disabled=!1,o==="joined"?(p.set(!0),a(""),i.value="",m("done"),n("done").focus()):o==="email"?r():a(o==="busy"?"There are many requests right now. Try again in a while.":"That was not saved. Check your connection and try again.")}),n("leave").addEventListener("click",async()=>{await e.withdraw()?(p.set(!1),m("form"),a("You are off the list.")):n("left").textContent="That did not reach us. Try again."})}})();
+<script>"use strict";(()=>{var y="beta",g="local";var h=e=>e==="live"?"framescout":"framescout-beta",E=h(y),u=(e,t=g,r=y)=>`${h(r)}.${e}${t===g?"":`@${b(t)}`}`;function b(e){if(!/^[A-Za-z0-9_-]{1,64}$/.test(e))throw new Error("Not an owner id");return e}function _(e,t){let r=()=>{let n=null;try{n=t.store.getItem(t.key)}catch{}if(!n){n=crypto.randomUUID()+crypto.randomUUID();try{t.store.setItem(t.key,n)}catch{}}return n},s=async(n,d)=>{try{let l=await t.fetch(`${e.url.replace(/\/+$/,"")}/rest/v1/rpc/${n}`,{method:"POST",cache:"no-store",credentials:"omit",headers:{apikey:e.key,"content-type":"application/json"},body:JSON.stringify(d)});return l.ok?await l.json():null}catch{return null}};return{async join(n,d,l){let c=await s("waitlist_join",{p_email:n,p_secret:r(),p_device:d,p_marketing:l,p_wording:"v2"});return c?c.ok===!0?"joined":c.code==="email"?"email":c.code==="busy"?"busy":"offline":"offline"},async withdraw(){if((await s("waitlist_withdraw",{p_secret:r()}))?.ok!==!0)return!1;try{t.store.removeItem(t.key)}catch{}return!0}}}var C=e=>/^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$/.test(e.trim());var o=e=>document.getElementById(e),f=u("waitlist.joined"),v=o("form"),x=o("note"),i=o("email"),w=o("join"),p={get:()=>{try{return localStorage.getItem(f)!==null}catch{return!1}},set:e=>{try{e?localStorage.setItem(f,"1"):localStorage.removeItem(f)}catch{}}},m=e=>{for(let t of["form","done","closed"])o(t).hidden=t!==e},a=e=>{x.textContent=e};if(!null)m("closed");else{let e=_(null,{fetch:(...t)=>fetch(...t),store:localStorage,key:u("waitlist.secret")});m(p.get()?"done":"form"),v.addEventListener("submit",async t=>{t.preventDefault();let r=()=>{i.setAttribute("aria-invalid","true"),a("Check the email address."),i.focus()};if(i.removeAttribute("aria-invalid"),!C(i.value))return r();w.disabled=!0,a("Saving.");let s=new FormData(v).get("device")||null,n=await e.join(i.value,s,o("more").checked);w.disabled=!1,n==="joined"?(p.set(!0),a(""),i.value="",m("done"),o("done").focus()):n==="email"?r():a(n==="busy"?"There are many requests right now. Try again in a while.":"That was not saved. Check your connection and try again.")}),o("leave").addEventListener("click",async()=>{await e.withdraw()?(p.set(!1),m("form"),a("You are off the list and your address is deleted.")):o("left").textContent="That did not reach us. Try again."})}})();
 </script>
 </body>
 </html>

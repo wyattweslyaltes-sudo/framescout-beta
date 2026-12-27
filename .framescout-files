@@ -9,7 +9,9 @@ icons/icon-512.png
 icons/icon-maskable-512.png
 index.html
 manifest.webmanifest
+privacy/index.html
 sw.js
+terms/index.html
 version.json
 vision/detector-0720bf247b.js
 vision/face-b4578f3594.js

@@ -2,6 +2,7 @@
   "name": "FrameScout",
   "channel": "beta",
   "launch": true,
-  "build": "0a80fb81c6",
-  "builtAt": "2026-12-26 07:31 UTC"
+  "contact": false,
+  "build": "9364b2146b",
+  "builtAt": "2026-12-27 07:19 UTC"
 }
