@@ -22,7 +22,7 @@ Mediabunny 1.66.8 (Vanilagy)                    reads and writes video files on 
   https://github.com/Vanilagy/mediabunny
   Mozilla Public License 2.0. Used unchanged. Its source is at the address above; the licence: https://www.mozilla.org/MPL/2.0/
 
-The illustrated sample scene comes from the original FrameScout prototype.
+The illustrated sample scene is drawn by the code of the original FrameScout prototype (docs/prototype-reference.html, lines 20-36); it is not made from a photograph.
 
 Used only to build and test, not part of the app: esbuild (MIT), TypeScript (Apache-2.0), Vitest (MIT), as stated in
 their package.json files. The pictures in tests/fixtures are test material only and are not shipped.
