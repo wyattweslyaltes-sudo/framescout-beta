@@ -1,7 +1,6 @@
 .nojekyll
 404.html
 THIRD-PARTY.txt
-admin/index.html
 icons/apple-touch-icon.png
 icons/dusk.jpg
 icons/icon-192.png
@@ -29,4 +28,3 @@ vision/practice-shade-c8e60e967f.jpg
 vision/segmenter-e24338a717.js
 vision/wasm-f00ec4731f.js
 vision/worker-2e9a2e3327.js
-waitlist/index.html
